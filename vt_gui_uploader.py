@@ -3,17 +3,37 @@
 from __future__ import annotations
 from typing import Set, Optional, List, Dict, Any, Union
 
+import importlib
 import json
 import hashlib
 import queue
 import re
+import subprocess
+import sys
 import threading
 import time
 from pathlib import Path
-import tkinter as tk
-from tkinter import filedialog, messagebox, ttk
 
-import requests
+try:
+    import tkinter as tk
+    from tkinter import filedialog, messagebox, ttk
+except ImportError as exc:
+    raise SystemExit(
+        'Tkinter is required but is not available in this Python environment. '
+        'On Ubuntu/Debian, install it with: sudo apt-get install python3-tk'
+    ) from exc
+
+
+def ensure_python_package(import_name: str, package_name: str | None = None):
+    try:
+        return importlib.import_module(import_name)
+    except ImportError:
+        package = package_name or import_name
+        subprocess.check_call([sys.executable, '-m', 'pip', 'install', package])
+        return importlib.import_module(import_name)
+
+
+requests = ensure_python_package('requests')
 
 VT_API_BASE = 'https://www.virustotal.com/api/v3'
 PUBLIC_UPLOAD_URL = f'{VT_API_BASE}/files'

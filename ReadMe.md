@@ -19,13 +19,15 @@ VirusTotal GUI Uploader is a Python Tkinter application for uploading files to V
 - Python 3.9 or later
 - VirusTotal API key
 - Python packages:
-  - `requests`
+  - `requests` (automatically installed at startup if missing)
 
 Tkinter is also required. It is included with many Python installations, but on some Linux distributions it may need to be installed separately.
 
 ## Installation
 
-Install the required Python package:
+The application automatically attempts to install the `requests` package when it is missing from the current Python environment.
+
+You can also install it manually:
 
 ```bash
 pip install requests
